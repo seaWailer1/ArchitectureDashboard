@@ -1,6 +1,8 @@
-import express, { type Request, Response, NextFunction } from "express";
+// Load environment variables from server/.env in development
+import 'dotenv/config';
+import express, { NextFunction, type Request, Response } from "express";
 import { registerRoutes } from "./routes";
-import { setupVite, serveStatic, log } from "./vite";
+import { log, serveStatic, setupVite } from "./vite";
 
 const app = express();
 app.use(express.json());
@@ -56,15 +58,11 @@ app.use((req, res, next) => {
     serveStatic(app);
   }
 
-  // ALWAYS serve the app on port 5000
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
+  // Serve the app on port 5000 for local development.
+  // Bind to localhost in this environment to avoid unsupported socket options.
   const port = 5000;
-  server.listen({
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
-    log(`serving on port ${port}`);
+  const host = '127.0.0.1';
+  server.listen(port, host, () => {
+    log(`serving on ${host}:${port}`);
   });
 })();
