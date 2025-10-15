@@ -1,21 +1,21 @@
-import {
-  pgTable,
-  text,
-  varchar,
-  timestamp,
-  jsonb,
-  index,
-  serial,
-  decimal,
-  integer,
-  boolean,
-} from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
+import {
+  boolean,
+  decimal,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  serial,
+  text,
+  timestamp,
+  varchar,
+} from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
 // Session storage table.
-// (IMPORTANT) This table is mandatory for Replit Auth, don't drop it.
+// This table stores session data used by the authentication/session middleware.
 export const sessions = pgTable(
   "sessions",
   {
@@ -27,7 +27,7 @@ export const sessions = pgTable(
 );
 
 // User storage table.
-// (IMPORTANT) This table is mandatory for Replit Auth, don't drop it.
+// Standard user table used by authentication and authorization subsystems.
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().notNull(),
   email: varchar("email").unique(),
@@ -426,8 +426,8 @@ export const orders = pgTable("orders", {
   customerId: varchar("customer_id").notNull().references(() => users.id),
   storeId: integer("store_id").notNull().references(() => stores.id),
   orderNumber: varchar("order_number").notNull().unique(),
-  status: varchar("status", { 
-    enum: ["pending", "confirmed", "preparing", "ready", "picked_up", "delivered", "cancelled"] 
+  status: varchar("status", {
+    enum: ["pending", "confirmed", "preparing", "ready", "picked_up", "delivered", "cancelled"]
   }).default("pending"),
   orderType: varchar("order_type", { enum: ["delivery", "pickup"] }).default("delivery"),
   subtotal: decimal("subtotal", { precision: 10, scale: 2 }).notNull(),
@@ -474,8 +474,8 @@ export const deliveries = pgTable("deliveries", {
   orderId: integer("order_id").references(() => orders.id),
   driverId: varchar("driver_id").notNull().references(() => users.id),
   deliveryType: varchar("delivery_type", { enum: ["food", "grocery", "pharmacy", "package", "documents"] }).notNull(),
-  status: varchar("status", { 
-    enum: ["assigned", "heading_to_pickup", "arrived_at_pickup", "picked_up", "heading_to_delivery", "arrived_at_delivery", "delivered", "cancelled"] 
+  status: varchar("status", {
+    enum: ["assigned", "heading_to_pickup", "arrived_at_pickup", "picked_up", "heading_to_delivery", "arrived_at_delivery", "delivered", "cancelled"]
   }).default("assigned"),
   pickupAddress: jsonb("pickup_address").notNull(),
   deliveryAddress: jsonb("delivery_address").notNull(),

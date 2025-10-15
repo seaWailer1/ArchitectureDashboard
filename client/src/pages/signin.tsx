@@ -1,25 +1,25 @@
-import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { 
-  Globe, 
-  ArrowRight,
-  Shield,
-  Smartphone,
-  CreditCard,
-  Users,
-  Lock,
-  Mail,
-  Eye,
-  EyeOff,
-  CheckCircle
-} from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { useMutation } from "@tanstack/react-query";
+import {
+  ArrowRight,
+  CheckCircle,
+  CreditCard,
+  Eye,
+  EyeOff,
+  Globe,
+  Lock,
+  Mail,
+  Shield,
+  Smartphone,
+  Users
+} from "lucide-react";
+import { useState } from "react";
 import { useLocation } from "wouter";
 
 export default function SignIn() {
@@ -27,7 +27,7 @@ export default function SignIn() {
   const [showPassword, setShowPassword] = useState(false);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -88,9 +88,10 @@ export default function SignIn() {
     },
   });
 
-  const replitAuthMutation = useMutation({
+  const ssoAuthMutation = useMutation({
     mutationFn: async () => {
-      window.location.href = "/api/login";
+      // Generic SSO endpoint - replace with your provider (Auth0, Keycloak, OIDC route, etc.)
+      window.location.href = "/api/auth/sso";
     },
   });
 
@@ -100,7 +101,7 @@ export default function SignIn() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (isSignUp) {
       if (formData.password !== formData.confirmPassword) {
         toast({
@@ -126,7 +127,7 @@ export default function SignIn() {
 
   const canSubmit = () => {
     if (isSignUp) {
-      return formData.email && formData.password && formData.confirmPassword && 
+      return formData.email && formData.password && formData.confirmPassword &&
              formData.firstName && formData.lastName && formData.password === formData.confirmPassword;
     }
     return formData.email && formData.password;
@@ -172,7 +173,7 @@ export default function SignIn() {
               {isSignUp ? "Join thousands of users across Africa" : "Sign in to your AfriPay account"}
             </p>
           </CardHeader>
-          
+
           <CardContent className="space-y-6">
             <form onSubmit={handleSubmit} className="space-y-4">
               {isSignUp && (
@@ -199,7 +200,7 @@ export default function SignIn() {
                   </div>
                 </div>
               )}
-              
+
               <div>
                 <Label htmlFor="email">Email Address</Label>
                 <div className="relative">
@@ -215,7 +216,7 @@ export default function SignIn() {
                   />
                 </div>
               </div>
-              
+
               <div>
                 <Label htmlFor="password">Password</Label>
                 <div className="relative">
@@ -238,7 +239,7 @@ export default function SignIn() {
                   </button>
                 </div>
               </div>
-              
+
               {isSignUp && (
                 <div>
                   <Label htmlFor="confirmPassword">Confirm Password</Label>
@@ -265,8 +266,8 @@ export default function SignIn() {
                   </div>
                 </div>
               )}
-              
-              <Button 
+
+              <Button
                 type="submit"
                 disabled={!canSubmit() || signInMutation.isPending || signUpMutation.isPending}
                 className="w-full"
@@ -281,7 +282,7 @@ export default function SignIn() {
                 )}
               </Button>
             </form>
-            
+
             {!isSignUp && (
               <div className="text-center">
                 <Button variant="link" className="text-sm">
@@ -289,27 +290,27 @@ export default function SignIn() {
                 </Button>
               </div>
             )}
-            
+
             <div className="relative">
               <Separator />
               <div className="absolute inset-0 flex items-center justify-center">
                 <span className="bg-white px-2 text-neutral-500 text-sm">or</span>
               </div>
             </div>
-            
-            <Button 
-              variant="outline" 
-              onClick={() => replitAuthMutation.mutate()}
+
+            <Button
+              variant="outline"
+              onClick={() => ssoAuthMutation.mutate()}
               className="w-full"
             >
-              Continue with Replit
+              Continue with SSO
             </Button>
-            
+
             <div className="text-center">
               <p className="text-sm text-neutral-600">
                 {isSignUp ? "Already have an account?" : "Don't have an account?"}
-                <Button 
-                  variant="link" 
+                <Button
+                  variant="link"
                   onClick={() => setIsSignUp(!isSignUp)}
                   className="ml-1 p-0 h-auto font-semibold"
                 >

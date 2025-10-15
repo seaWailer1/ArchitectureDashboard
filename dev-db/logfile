@@ -1,0 +1,8 @@
+2025-10-13 13:40:35.734 SAST [32726] LOG:  starting PostgreSQL 14.19 (Homebrew) on aarch64-apple-darwin25.0.0, compiled by Apple clang version 17.0.0 (clang-1700.3.19.1), 64-bit
+2025-10-13 13:40:35.734 SAST [32726] LOG:  listening on IPv4 address "127.0.0.1", port 5435
+2025-10-13 13:40:35.737 SAST [32726] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5435"
+2025-10-13 13:40:35.748 SAST [32727] LOG:  database system was shut down at 2025-10-13 13:37:58 SAST
+2025-10-13 13:40:35.753 SAST [32726] LOG:  database system is ready to accept connections
+2025-10-13 13:40:43.213 SAST [32897] FATAL:  database "seputule.mahoda" does not exist
+2025-10-13 13:41:03.862 SAST [33168] ERROR:  CREATE DATABASE cannot run inside a transaction block
+2025-10-13 13:41:03.862 SAST [33168] STATEMENT:  CREATE ROLE afripay WITH LOGIN PASSWORD 'passw0rd'; CREATE DATABASE afripay OWNER afripay;

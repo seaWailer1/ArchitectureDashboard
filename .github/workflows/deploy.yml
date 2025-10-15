@@ -1,5 +1,5 @@
 
-name: Deploy to Replit
+name: CI / Deploy
 
 on:
   push:
@@ -10,31 +10,31 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    
+
     steps:
     - uses: actions/checkout@v4
-    
+
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
         node-version: '20'
         cache: 'npm'
-    
+
     - name: Install dependencies
       run: npm ci
-    
+
     - name: Run TypeScript check
       run: npm run check
-    
+
     - name: Run tests
       run: npm test
-    
+
     - name: Build application
       run: npm run build
-    
+
     - name: Run accessibility tests
       run: npm run test -- --testPathPattern=accessibility
-    
+
     - name: Run performance tests
       run: npm run test -- --testPathPattern=performance
 
@@ -42,11 +42,10 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
-    
+
     steps:
     - uses: actions/checkout@v4
-    
-    - name: Deploy to Replit
+
+    - name: Deploy to hosting (placeholder)
       run: |
-        echo "Deployment successful to Replit"
-        echo "Application available at: https://afripay-superapp.replit.app"
+        echo "No Replit deploy configured. Replace this step with your hosting provider's deployment commands (Vercel, Netlify, Heroku, Docker, etc.)"

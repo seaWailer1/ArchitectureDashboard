@@ -49,7 +49,7 @@
     "npm.enableScriptExplorer": true,
     "git.autofetch": true,
     "git.confirmSync": false,
-    "workbench.colorTheme": "Default Dark+",
+    "workbench.colorTheme": "Default Dark Modern",
     "workbench.startupEditor": "welcomePage"
   },
   "extensions": {
